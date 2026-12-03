@@ -2,28 +2,16 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Int16
 
-
 class Listener(Node):
     def __init__(self):
-        super().__init__('listener')
-        self.subscription = self.create_subscription(
-            Int16,
-            'countup',
-            self.listener_callback,
-            10
-        )
+        super().__init__("listener")
+        self.sub = self.create_subscription(Int16, "countup", self.cb, 10)
 
-    def listener_callback(self, msg):
-        self.get_logger().info(f'I heard: {msg.data}')
+    def cb(self, msg):
+        self.get_logger().info("Listen: %d" % msg.data)
 
-
-def main(args=None):
-    rclpy.init(args=args)
+def main():
+    rclpy.init()
     node = Listener()
-    try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
-    finally:
-        node.destroy_node()
-        rclpy.shutdown()
+    rclpy.spin(node)
+
